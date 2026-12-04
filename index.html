@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo interactivo de videojuegos GameHub">
+  <title>GameHub | Catálogo de videojuegos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#" aria-label="GameHub inicio"><span class="brand-mark">G</span> GameHub</a>
+      <p class="header-note">Tu pequeño catálogo gamer</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">CATÁLOGO INTERACTIVO</p>
+      <h1>Encuentra tu próximo juego</h1>
+      <p class="intro-copy">Explora títulos, filtra por género y organiza el catálogo a tu manera.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Controles del catálogo">
+      <div class="field search-field">
+        <label for="searchInput">Buscar videojuego</label>
+        <input id="searchInput" type="search" placeholder="Ej. aventura, carreras..." autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="genreFilter">Género</label>
+        <select id="genreFilter">
+          <option value="all">Todos los géneros</option>
+          <option value="Acción">Acción</option>
+          <option value="Aventura">Aventura</option>
+          <option value="RPG">RPG</option>
+          <option value="Carreras">Carreras</option>
+          <option value="Estrategia">Estrategia</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sortSelect">Ordenar por</label>
+        <select id="sortSelect">
+          <option value="name">Nombre (A-Z)</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="rating-desc">Mejor calificación</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="section-heading">
+        <div>
+          <h2>Videojuegos disponibles</h2>
+          <p id="resultCount" class="muted" aria-live="polite">Cargando catálogo...</p>
+        </div>
+        <button id="clearFilters" class="button button-quiet" type="button">Limpiar filtros</button>
+      </div>
+      <div id="gameGrid" class="game-grid" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3>No encontramos resultados</h3>
+        <p>Prueba con otro nombre o selecciona un género diferente.</p>
+      </div>
+      <div id="errorState" class="error-state" role="alert" hidden>
+        No fue posible mostrar el catálogo. Actualiza la página e inténtalo de nuevo.
+      </div>
+    </section>
+
+    <section class="cart-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TU SELECCIÓN</p>
+          <h2>Lista de juegos</h2>
+        </div>
+        <button id="clearCart" class="button button-quiet" type="button">Vaciar lista</button>
+      </div>
+      <div class="cart-panel">
+        <ul id="cartList" class="cart-list" aria-live="polite">
+          <li class="cart-empty">Todavía no agregas videojuegos.</li>
+        </ul>
+        <div class="cart-total">
+          <span>Total de selección</span>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+      </div>
+      <p id="cartMessage" class="muted small-message" aria-live="polite">Puedes agregar uno o varios juegos al listado.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>GameHub · Proyecto de Ingeniería Web</span>
+      <span>Catálogo de demostración</span>
+    </div>
+  </footer>
+</body>
+</html>
